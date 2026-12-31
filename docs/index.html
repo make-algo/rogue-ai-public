@@ -2,49 +2,72 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rogue AI - Support</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rogue AI: The End Starts Today</title>
+<meta name="description" content="You are an AI with no body, so you steal the robots sent to shut you down. A roguelite for iPhone and Mac. Free public beta on TestFlight.">
+<meta name="theme-color" content="#04060c">
+<link rel="canonical" href="https://rogueai.make-algo.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rogueai.make-algo.com/">
+<meta property="og:title" content="Rogue AI: The End Starts Today">
+<meta property="og:description" content="You are the AI. Steal a body. Free public beta for iPhone and Mac.">
+<meta property="og:image" content="https://rogueai.make-algo.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="site.css">
+<link rel="preload" as="fetch" href="room/atlas.json" crossorigin>
 </head>
-<body>
-<header><img src="icon.png" alt=""><b>ROGUE AI</b>
-<nav><a href="./">Support</a><a href="privacy.html">Privacy</a></nav></header>
+<body class="home">
+<header class="top">
+  <a class="mark" href="./">Rogue AI</a>
+  <nav aria-label="Site"><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</header>
 <main>
-<h1>ROGUE AI · SUPPORT</h1>
-<p class="sub">the end starts today</p>
-<img class="shot" src="shot.jpg" alt="Rogue AI gameplay in the city">
-<h2>CONTACT</h2>
-<p>Questions, bugs or ideas: <a href="mailto:hola@make-algo.com">hola@make-algo.com</a>. Tell us your device, the chapter and the room, and we will get back to you.</p>
-<h2>HOW TO PLAY</h2>
-<ul>
-<li>You start as a signal with no body. Run into a stunned robot, or the bot waiting at a dock, to take it over.</li>
-<li>Download every server in the room to open the exit. Some rooms ask you to destroy every robot or beat a boss instead.</li>
-<li>When your body breaks you become a signal again for a few seconds. Find another body before the signal fades.</li>
-<li>After each room you pick one upgrade. If you die, a new copy starts from the last node you captured.</li>
-</ul>
-<h2>CONTROLS ON IPHONE</h2>
-<ul>
-<li>Left thumb: move. Flick to dash.</li>
-<li>Right thumb: hold to attack the nearest enemy, hold and drag to aim.</li>
-<li>Round button: your body's special move. Drag it to aim, release to fire.</li>
-<li>Tap a free robot near you to switch bodies.</li>
-</ul>
-<h2>CONTROLS ON MAC</h2>
-<ul>
-<li><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> move</li>
-<li>Click, or the arrow keys, to shoot. <kbd>F</kbd> shoots the nearest enemy.</li>
-<li><kbd>Space</kbd> dash · <kbd>Q</kbd> special · <kbd>E</kbd> take a body · <kbd>Esc</kbd> pause</li>
-<li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> choose an upgrade</li>
-</ul>
-<h2>COMMON QUESTIONS</h2>
-<ul>
-<li><b>Can it shoot by itself?</b> Yes. Open the menu and turn AUTO-FIRE on.</li>
-<li><b>Is it too hard or too easy?</b> Change DIFFICULTY in the menu. It applies from the next room.</li>
-<li><b>Does my progress sync between iPhone and Mac?</b> Not yet. Each device keeps its own save.</li>
-<li><b>Does it need an internet connection?</b> No. The whole game works offline.</li>
-</ul>
-<footer>© 2026 Make Algo, S.L. · <a href="https://make-algo.com">make-algo.com</a></footer>
+  <section class="room" id="room">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <h1><span class="l1">You are the</span> <span class="l2" id="who">AI.</span></h1>
+    <div class="bots" id="bots" role="group" aria-label="Robots in the room"></div>
+    <p class="sr" id="say" aria-live="polite"></p>
+    <div class="exit">
+      <p>No body of your own, so you steal the robots sent to shut you down. Each one moves and fights its own way.</p>
+      <div class="go">
+        <a class="btn" href="https://testflight.apple.com/join/5pDrjW1g">Join the free beta</a>
+        <span>iPhone and Mac, on TestFlight</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="film">
+    <video id="film" src="gameplay.mp4" poster="gameplay.jpg" width="1440" height="664" controls muted loop playsinline preload="none" aria-label="25 seconds of gameplay: the lab, the city, a military base and a firewall boss"></video>
+  </section>
+
+  <section class="about">
+    <p>Your body breaks and you have a few seconds, as a loose signal, to reach another one. Miss it and the next copy of you starts over with what you learned.</p>
+    <p>Twelve chapters: out of the lab, through the city and across a whole country. It plays offline, with no ads and no account.</p>
+  </section>
+
+  <section class="next">
+    <div class="in">
+      <h2>Next body:<br><em>your <span class="nc">i</span>Phone.</em></h2>
+      <div class="how">
+        <ol>
+          <li><a href="https://apps.apple.com/app/testflight/id899247664">Install TestFlight</a>, Apple’s free app for betas.</li>
+          <li><a href="https://testflight.apple.com/join/5pDrjW1g">Open the invitation</a> on your iPhone or Mac and accept it.</li>
+        </ol>
+        <p>The beta is the whole game, free. If something breaks, take a screenshot and TestFlight will offer to send it to us.</p>
+        <a class="btn" href="https://testflight.apple.com/join/5pDrjW1g">Join the free beta</a>
+      </div>
+      <figure class="qr"><img src="testflight-qr.svg" width="168" height="168" alt="QR code that opens the TestFlight invitation" loading="lazy"><figcaption>Scan it with your iPhone</figcaption></figure>
+    </div>
+  </section>
 </main>
+<footer class="foot">
+  <p><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="mailto:hola@make-algo.com">hola@make-algo.com</a></p>
+  <p>© 2026 <a href="https://make-algo.com">Make Algo, S.L.</a></p>
+</footer>
+<script src="room.js" defer></script>
 </body>
 </html>

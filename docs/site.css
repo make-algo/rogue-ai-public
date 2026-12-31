@@ -1,9 +1,84 @@
-*{box-sizing:border-box}body{margin:0;background:#07090d;color:#c9d2dc;font:16px/1.6 Menlo,ui-monospace,SFMono-Regular,Consolas,monospace}
-a{color:#59d9ff}main{max-width:760px;margin:0 auto;padding:32px 22px 80px}
-header{display:flex;align-items:center;gap:14px;max-width:760px;margin:0 auto;padding:22px}
-header img{width:44px;height:44px;border-radius:10px}header b{color:#fff;font-size:18px;letter-spacing:1px}
-nav{margin-left:auto;display:flex;gap:18px;font-size:14px}
-h1{color:#ff8040;font-size:30px;letter-spacing:1px;margin:10px 0 4px}h2{color:#fff;font-size:18px;margin:34px 0 8px;letter-spacing:1px}
-.sub{color:#8a97a5;margin:0 0 22px}img.shot{width:100%;border-radius:12px;border:1px solid #1d2530;margin:8px 0 6px}
-kbd{border:1px solid #33404f;border-radius:5px;padding:1px 6px;color:#fff}footer{color:#5c6876;font-size:13px;margin-top:50px}
-li{margin:4px 0}
+:root{--void:#04060c;--ink:#eef2f8;--dim:#a9b3c2;--orange:#ff7838;--line:#232a38;
+  --din:"DIN Condensed","DINCondensed-Bold","Bahnschrift Condensed","Bahnschrift","Roboto Condensed","Arial Narrow",sans-serif;
+  --body:"Avenir Next","Segoe UI",system-ui,sans-serif;--m:clamp(20px,5vw,80px)}
+*{box-sizing:border-box}
+html{background:var(--void);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;font:500 18px/1.55 var(--body)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--orange)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+h1,h2,.mark,.btn{font-family:var(--din);font-weight:700;text-transform:uppercase}
+
+.top{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 max(var(--m),env(safe-area-inset-right)) 0 max(var(--m),env(safe-area-inset-left))}
+.mark{font-size:26px;line-height:1;padding-top:.16em;letter-spacing:.04em;text-decoration:none}
+.top nav{display:flex;gap:4px;margin-right:-12px}
+.top nav a{padding:10px 12px;font-size:16px;text-decoration:none;color:var(--dim)}
+.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
+
+.btn{display:inline-block;background:var(--orange);color:#140803;font-size:28px;line-height:1;padding:.62em .9em .46em;border-radius:7px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#ff9158;color:#140803}
+.btn:active{transform:translateY(1px)}
+
+/* La sala: el suelo lo pinta room.js; sin él, queda el titular sobre negro */
+.room{--u:clamp(.8px,min(100vw/1280,100svh/800),1.45px);position:relative;display:flex;flex-direction:column;min-height:min(calc(100svh - 56px),940px);overflow:hidden;touch-action:manipulation}
+#stage{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden}
+.room.live #stage{visibility:visible}
+.room h1{position:relative;flex:1;margin:0;padding:calc(132*var(--u) + 4svh) var(--m) clamp(100px,16.5svh,236px);font-size:clamp(64px,min(15.2vw,21.5svh),230px);line-height:.86;letter-spacing:-.005em;pointer-events:none;user-select:none;-webkit-user-select:none}
+.room h1 span{display:block;width:max-content}
+.room h1 .l2{color:var(--orange)}
+.room.live h1 span{color:transparent}
+.bots{position:absolute;inset:0;pointer-events:none}
+.bots button{position:absolute;left:0;top:0;width:84px;height:84px;margin:-42px 0 0 -42px;padding:0;border:0;border-radius:50%;background:none;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;will-change:transform}
+.bots button[aria-pressed=true]{pointer-events:none}
+.exit{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px 48px;padding:26px var(--m) 30px}
+.exit p{margin:0;max-width:34em;font-size:20px;line-height:1.42;text-wrap:pretty}
+.go{display:flex;flex-direction:column;align-items:flex-start;gap:8px;flex:none}
+.go span{font-size:15px;color:var(--dim)}
+
+.film video{display:block;width:100%;height:auto;max-height:92svh;object-fit:cover;background:#000}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(32px,6vw,96px);padding:clamp(56px,8vw,112px) var(--m)}
+.about p{margin:0;font-size:clamp(20px,1.9vw,27px);line-height:1.42;text-wrap:pretty}
+
+.next{position:relative;background:linear-gradient(180deg,var(--void) 0,rgb(4 6 12/.1) 22%,rgb(4 6 12/.35) 45%,rgb(4 6 12/.93) 74%,var(--void)),url(corridor.webp) 50% 0/cover no-repeat}
+.next .in{display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px clamp(32px,6vw,96px);padding:clamp(180px,26vw,400px) var(--m) 64px}
+.next h2{grid-column:1/-1;margin:0;font-size:clamp(60px,11.5vw,180px);line-height:.86;text-shadow:0 2px 40px rgb(4 6 12/.7)}
+.next em{font-style:normal;color:var(--orange)}
+.nc{text-transform:none}
+.how{max-width:36em}
+.how ol{margin:0 0 16px;padding-left:1.2em}
+.how li{padding-left:.3em;margin:0 0 6px;font-size:20px}
+.how p{margin:0 0 26px;color:var(--dim)}
+.qr{margin:0;text-align:center;font-size:15px;color:var(--dim)}
+.qr img{display:block;background:#fff;padding:12px;border-radius:7px;margin:0 auto 10px}
+
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;padding:22px var(--m) 34px;border-top:1px solid var(--line);font-size:16px;color:var(--dim)}
+.foot p{margin:0;display:flex;flex-wrap:wrap;gap:0 24px}
+.foot a{padding:8px 0}
+.foot p:last-child{display:block;padding:8px 0}.foot p:last-child a{padding:0}
+
+/* Soporte y privacidad */
+.doc main{max-width:46em;padding:clamp(24px,5vw,64px) var(--m) 80px}
+.doc h1{font-size:clamp(56px,9vw,104px);line-height:.88;margin:0 0 .3em}
+.doc h2{font-size:32px;line-height:1;margin:1.9em 0 .5em}
+.doc h3{font-size:18px;margin:1.4em 0 .2em}
+.doc p,.doc ul{margin:0 0 .8em}
+.doc ul{padding-left:1.2em}.doc li{margin:0 0 .45em}
+.doc .lead{font-size:21px;line-height:1.45}
+.doc .date{color:var(--dim)}
+kbd{font:600 .82em ui-monospace,Menlo,monospace;border:1px solid #3a4356;border-bottom-width:2px;border-radius:4px;padding:.1em .45em}
+
+@media(max-width:760px){
+  .room{min-height:calc(100svh - 56px)}
+  .room h1{padding-top:108px;padding-bottom:300px;font-size:clamp(54px,18.4vw,112px)}
+  .exit{flex-direction:column;align-items:stretch;padding:14px var(--m) 24px;gap:16px}
+  .exit p{font-size:18px}
+  .go{align-items:stretch;text-align:center}
+  .btn{text-align:center;font-size:30px}
+  .about{grid-template-columns:1fr}
+  .next .in{grid-template-columns:1fr;padding-top:230px}
+  .next{background-size:auto 440px,auto 440px;background-position:0 0,38% 0;background-repeat:no-repeat}
+  .film video{max-height:none}
+}
+/* En el móvil el QR no sirve de nada: ya lo tienes en la mano */
+@media(max-width:760px),(hover:none) and (pointer:coarse){.qr{display:none}}
