@@ -52,6 +52,9 @@ h1,h2,.mark,.btn{font-family:var(--din);font-weight:700;text-transform:uppercase
 .qr{margin:0;text-align:center;font-size:15px;color:var(--dim)}
 .qr img{display:block;background:#fff;padding:12px;border-radius:7px;margin:0 auto 10px}
 
+.help{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 32px;padding:30px var(--m);border-top:1px solid var(--line)}
+.help h2{margin:0;font-size:30px;line-height:1}
+.help p{margin:0;flex:1 1 320px;max-width:62ch}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;padding:22px var(--m) 34px;border-top:1px solid var(--line);font-size:16px;color:var(--dim)}
 .foot p{margin:0;display:flex;flex-wrap:wrap;gap:0 24px}
 .foot a{padding:8px 0}
